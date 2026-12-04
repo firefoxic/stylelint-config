@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and 
 
 ## [Unreleased]
 
+## [10.0.2] — 2026–12–04
+
 ### Fixed
 
 - The `stylistic` config now hands `@stylistic/stylelint-plugin` to `stylelint` as an object, and the combined config merges the `plugins` and `overrides` of the `syntactic` and `stylistic` configs instead of overwriting them. Previously the plugin was named by string inside the `recommended` preset, which `stylelint` could not resolve from a consumer’s project under an isolated `pnpm` layout.
@@ -152,7 +154,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and 
 
 - Base config for `stylelint`.
 
-[Unreleased]: https://github.com/firefoxic/stylelint-config/compare/v10.0.1...HEAD
+[Unreleased]: https://github.com/firefoxic/stylelint-config/compare/v10.0.2...HEAD
+[10.0.2]: https://github.com/firefoxic/stylelint-config/compare/v10.0.1...v10.0.2
 [10.0.1]: https://github.com/firefoxic/stylelint-config/compare/v10.0.0...v10.0.1
 [10.0.0]: https://github.com/firefoxic/stylelint-config/compare/v9.0.0...v10.0.0
 [9.0.0]: https://github.com/firefoxic/stylelint-config/compare/v8.0.1...v9.0.0
