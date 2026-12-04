@@ -1,9 +1,10 @@
-import { configs } from "@stylistic/stylelint-plugin"
+import plugin, { configs } from "@stylistic/stylelint-plugin"
 import type { Config } from "stylelint"
 
 export default {
-	"extends": [configs.recommended],
-	"rules": {
+	plugins: plugin,
+	rules: {
+		...configs.recommended.rules,
 		"at-rule-empty-line-before": [
 			`always`,
 			{
@@ -43,4 +44,5 @@ export default {
 			},
 		],
 	},
+	overrides: configs.recommended.overrides,
 } satisfies Config

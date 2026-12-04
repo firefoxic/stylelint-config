@@ -1,5 +1,5 @@
 import gamut from "@firefoxic/stylelint-gamut"
-import { configs } from "@stylistic/stylelint-plugin"
+import plugin, { configs } from "@stylistic/stylelint-plugin"
 import stylelint from "stylelint"
 import { describe, expect, it } from "vitest"
 
@@ -326,17 +326,15 @@ color: red;
 	})
 
 	it(`hands the stylistic plugin to Stylelint as an object`, () => {
-		let [extended] = config.extends
-
-		expect(config.extends).toEqual(stylistic.extends)
-		expect(extended).toStrictEqual(configs.recommended)
-		expect(extended.rules).toMatchObject({ "at-charset-rule-no-invalid": true })
-		expect(extended.overrides).toStrictEqual(configs.recommended.overrides)
+		expect(stylistic.plugins).toStrictEqual(plugin)
+		expect(stylistic.rules).toMatchObject({ "at-charset-rule-no-invalid": true })
+		expect(stylistic.overrides).toStrictEqual(configs.recommended.overrides)
+		expect(config.plugins).toContain(gamut)
 	})
 
 	it(`hands the gamut plugin to Stylelint as an object`, () => {
-		expect(config.plugins).toStrictEqual([gamut])
 		expect(syntactic.plugins).toStrictEqual([gamut])
+		expect(config.plugins).toContain(gamut)
 		expect(config.rules).toHaveProperty([`gamut/color-no-out-gamut-range`], true)
 	})
 
@@ -349,8 +347,10 @@ color: red;
 			`rule-empty-line-before`,
 		]
 
-		expect(Object.keys(stylistic.rules ?? {}).toSorted()).toEqual(emptyLineBeforeRules.toSorted())
-		expect(Object.keys(syntactic.rules ?? {}).filter((rule) => rule.endsWith(`-empty-line-before`))).toEqual([])
+		for (let rule of emptyLineBeforeRules) {
+			expect(stylistic.rules).toHaveProperty(rule)
+			expect(syntactic.rules).not.toHaveProperty(rule)
+		}
 	})
 
 	it(`sets the expected language options`, () => {

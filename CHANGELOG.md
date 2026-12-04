@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and 
 
 ## [Unreleased]
 
+### Fixed
+
+- The `stylistic` config now hands `@stylistic/stylelint-plugin` to `stylelint` as an object, and the combined config merges the `plugins` and `overrides` of the `syntactic` and `stylistic` configs instead of overwriting them. Previously the plugin was named by string inside the `recommended` preset, which `stylelint` could not resolve from a consumer’s project under an isolated `pnpm` layout.
+
 ## [10.0.1] — 2026–12–04
 
 ### Fixed
