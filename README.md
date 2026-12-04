@@ -26,7 +26,7 @@ export default {
 }
 ```
 
-The package also exports the rule sets separately as `@firefoxic/stylelint-config/syntactic` and `@firefoxic/stylelint-config/stylistic`. The stylistic set includes the `@stylistic/stylelint-plugin/recommended` preset and Stylelint's five `*-empty-line-before` rules.
+The package also exports the rule sets separately as `@firefoxic/stylelint-config/syntactic` and `@firefoxic/stylelint-config/stylistic`. The stylistic set includes the `@stylistic/stylelint-plugin/recommended` preset and Stylelint's five `*-empty-line-before` rules.
 
 [license-url]: https://github.com/firefoxic/stylelint-config/blob/main/LICENSE.md
 [license-image]: https://img.shields.io/badge/License-MIT-limegreen.svg
