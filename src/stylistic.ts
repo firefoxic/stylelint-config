@@ -1,7 +1,8 @@
+import { configs } from "@stylistic/stylelint-plugin"
 import type { Config } from "stylelint"
 
 export default {
-	"extends": [`@stylistic/stylelint-plugin/recommended`],
+	"extends": [configs.recommended],
 	"rules": {
 		"at-rule-empty-line-before": [
 			`always`,

@@ -1,3 +1,4 @@
+import gamut from "@firefoxic/stylelint-gamut"
 import type { Config } from "stylelint"
 
 export default {
@@ -7,7 +8,7 @@ export default {
 			inline: `left-to-right`,
 		},
 	},
-	plugins: [`@firefoxic/stylelint-gamut`],
+	plugins: [gamut],
 	rules: {
 		"alpha-value-notation": `number`,
 		"annotation-no-unknown": true,

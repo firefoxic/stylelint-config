@@ -1,3 +1,5 @@
+import gamut from "@firefoxic/stylelint-gamut"
+import { configs } from "@stylistic/stylelint-plugin"
 import stylelint from "stylelint"
 import { describe, expect, it } from "vitest"
 
@@ -323,9 +325,19 @@ color: red;
 		expect([...configured, ...unconfigured].toSorted()).toEqual(Object.keys(stylelint.rules).toSorted())
 	})
 
-	it(`extends the recommended stylistic config`, () => {
-		expect(config.extends).toEqual([`@stylistic/stylelint-plugin/recommended`])
-		expect(stylistic.extends).toEqual([`@stylistic/stylelint-plugin/recommended`])
+	it(`hands the stylistic plugin to Stylelint as an object`, () => {
+		let [extended] = config.extends
+
+		expect(config.extends).toEqual(stylistic.extends)
+		expect(extended).toStrictEqual(configs.recommended)
+		expect(extended.rules).toMatchObject({ "at-charset-rule-no-invalid": true })
+		expect(extended.overrides).toStrictEqual(configs.recommended.overrides)
+	})
+
+	it(`hands the gamut plugin to Stylelint as an object`, () => {
+		expect(config.plugins).toStrictEqual([gamut])
+		expect(syntactic.plugins).toStrictEqual([gamut])
+		expect(config.rules).toHaveProperty([`gamut/color-no-out-gamut-range`], true)
 	})
 
 	it(`keeps the empty-line-before rules in the stylistic set`, () => {
