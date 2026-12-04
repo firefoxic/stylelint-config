@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and 
 
 ## [Unreleased]
 
+## [10.0.1] — 2026–12–04
+
 ### Fixed
 
 - The `@firefoxic/stylelint-gamut` and `@stylistic/stylelint-plugin` plugins are now passed to `stylelint` as objects instead of package names.
@@ -146,7 +148,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and 
 
 - Base config for `stylelint`.
 
-[Unreleased]: https://github.com/firefoxic/stylelint-config/compare/v10.0.0...HEAD
+[Unreleased]: https://github.com/firefoxic/stylelint-config/compare/v10.0.1...HEAD
+[10.0.1]: https://github.com/firefoxic/stylelint-config/compare/v10.0.0...v10.0.1
 [10.0.0]: https://github.com/firefoxic/stylelint-config/compare/v9.0.0...v10.0.0
 [9.0.0]: https://github.com/firefoxic/stylelint-config/compare/v8.0.1...v9.0.0
 [8.0.1]: https://github.com/firefoxic/stylelint-config/compare/v8.0.0...v8.0.1
