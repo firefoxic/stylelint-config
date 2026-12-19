@@ -328,8 +328,17 @@ color: red;
 	it(`hands the stylistic plugin to Stylelint as an object`, () => {
 		expect(stylistic.plugins).toStrictEqual(plugin)
 		expect(stylistic.rules).toMatchObject({ "at-charset-rule-no-invalid": true })
-		expect(stylistic.overrides).toStrictEqual(configs.recommended.overrides)
+		expect(stylistic.overrides).toStrictEqual(configs.recommended.customize({ severity: `warning` }).overrides)
 		expect(config.plugins).toContain(gamut)
+	})
+
+	it(`warns for the stylistic rules alone`, () => {
+		let stylisticConfig: stylelint.Config = stylistic
+
+		expect(config).not.toHaveProperty(`defaultSeverity`)
+		expect(stylisticConfig.rules?.[`@stylistic/indentation`]).toStrictEqual([`tab`, { severity: `warning` }])
+		expect(stylisticConfig.overrides?.[0]?.rules?.[`@stylistic/scss/indentation`]).toStrictEqual([`tab`, { severity: `warning` }])
+		expect(config.rules?.[`block-no-empty`]).toBe(true)
 	})
 
 	it(`hands the gamut plugin to Stylelint as an object`, () => {

@@ -29,7 +29,7 @@ testRule({
 					rule,
 					url: undefined,
 					fix: undefined,
-					severity: `error`,
+					severity: `warning`,
 					text: `Expected empty line before comment (${rule})`,
 				},
 			],

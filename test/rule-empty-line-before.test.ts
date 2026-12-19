@@ -32,7 +32,7 @@ testRule({
 					endColumn: 5,
 					fix: undefined,
 					rule,
-					severity: `error`,
+					severity: `warning`,
 					text: `Expected empty line before rule (${rule})`,
 					url: undefined,
 				},

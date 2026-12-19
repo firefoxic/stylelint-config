@@ -1,10 +1,12 @@
 import plugin, { configs } from "@stylistic/stylelint-plugin"
 import type { Config } from "stylelint"
 
+let recommended = configs.recommended.customize({ severity: `warning` })
+
 export default {
 	plugins: plugin,
 	rules: {
-		...configs.recommended.rules,
+		...recommended.rules,
 		"at-rule-empty-line-before": [
 			`always`,
 			{
@@ -13,6 +15,7 @@ export default {
 					`first-nested`,
 				],
 				ignore: [`after-comment`],
+				severity: `warning`,
 			},
 		],
 		"comment-empty-line-before": [
@@ -20,6 +23,7 @@ export default {
 			{
 				except: [`first-nested`],
 				ignore: [`stylelint-commands`],
+				severity: `warning`,
 			},
 		],
 		"custom-property-empty-line-before": [
@@ -27,6 +31,7 @@ export default {
 			{
 				except: [`after-custom-property`, `first-nested`],
 				ignore: [`after-comment`, `inside-single-line-block`],
+				severity: `warning`,
 			},
 		],
 		"declaration-empty-line-before": [
@@ -34,6 +39,7 @@ export default {
 			{
 				except: [`after-declaration`, `first-nested`],
 				ignore: [`after-comment`, `inside-single-line-block`],
+				severity: `warning`,
 			},
 		],
 		"rule-empty-line-before": [
@@ -41,8 +47,10 @@ export default {
 			{
 				except: [`first-nested`],
 				ignore: [`after-comment`],
+				severity: `warning`,
 			},
 		],
 	},
-	overrides: configs.recommended.overrides,
+	maxWarnings: 0,
+	overrides: recommended.overrides,
 } satisfies Config
