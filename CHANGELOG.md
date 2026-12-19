@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and 
 
 ## [Unreleased]
 
+## [11.0.0] — 2026–12–19
+
 ### Changed
 
 - The rules of `@stylistic/stylelint-plugin` in every namespace, including the SCSS and Less `overrides`, now report warnings instead of errors, as do Stylelint’s five `*-empty-line-before` rules. The `stylistic` config builds its preset with `configs.recommended.customize({ severity: "warning" })` and sets `maxWarnings: 0`, so any of them still fails the run, while every other rule keeps the default `error` severity (`at-charset-rule-no-invalid` included).
@@ -158,7 +160,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and 
 
 - Base config for `stylelint`.
 
-[Unreleased]: https://github.com/firefoxic/stylelint-config/compare/v10.0.2...HEAD
+[Unreleased]: https://github.com/firefoxic/stylelint-config/compare/v11.0.0...HEAD
+[11.0.0]: https://github.com/firefoxic/stylelint-config/compare/v10.0.2...v11.0.0
 [10.0.2]: https://github.com/firefoxic/stylelint-config/compare/v10.0.1...v10.0.2
 [10.0.1]: https://github.com/firefoxic/stylelint-config/compare/v10.0.0...v10.0.1
 [10.0.0]: https://github.com/firefoxic/stylelint-config/compare/v9.0.0...v10.0.0
