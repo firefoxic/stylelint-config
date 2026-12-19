@@ -36,11 +36,11 @@
 		"./dist"
 	],
 	"peerDependencies": {
-		"stylelint": "^18.1.0"
+		"stylelint": "^18.2.0"
 	},
 	"dependencies": {
 		"@firefoxic/stylelint-gamut": "^1.0.2",
-		"@stylistic/stylelint-plugin": "^6.0.1"
+		"@stylistic/stylelint-plugin": "^6.1.0"
 	},
 	"scripts": {
 		"help": "make help",
@@ -58,12 +58,12 @@
 	"devEngines": {
 		"runtime": {
 			"name": "node",
-			"version": ">=26.13",
+			"version": ">=26.15",
 			"onFail": "download"
 		},
 		"packageManager": {
 			"name": "pnpm",
-			"version": ">=12.22",
+			"version": ">=12.30",
 			"onFail": "download"
 		}
 	},
